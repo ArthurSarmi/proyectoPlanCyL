@@ -58,6 +58,20 @@ Bitácora de seguimiento del proyecto **PlanCyL — Agenda Cultural Inteligente 
 * **Próximo paso (Fase 3):**
   * Desarrollar el Frontend *Core* (*mobile-first* en React + Tailwind con la paleta e identidad definitiva PlanCyL): layout responsive (`Navbar` + `BottomNav`), explorador con filtros, mapa interactivo Leaflet con pines por categoría, vistas de detalle de evento (con Open-Meteo, `.ics` y *"Cómo llegar"*), detalle de espacio cultural, autenticación y *Mi Agenda*.
 
+### [2026-12-21] — Fase 3: Frontend Core (*Mobile-First*, Explorador, Mapa Leaflet, Open-Meteo y Mi Agenda)
+* **Estado:** ✅ Completada
+* **Resumen de lo realizado:**
+  * Capa de comunicación API (`src/api/client.js`, `src/api/plancylApi.js`), utilidades de formato/Google Maps (`src/utils/formatters.js`) y `AuthContext` completo con sincronización global de favoritos (`savedIds`) y manejo de expiración de token (401).
+  * Layout responsive *mobile-first* (`AppLayout`, `BrandLogo`, `ThemeToggle`, `CategoryIcon`, `ProtectedRoute`): cabecera sticky con navegación en escritorio y `BottomNav` fijo de 4 pestañas en móvil (`Explorar`, `Mapa`, `Mi Agenda`, `Perfil`).
+  * Componentes *Core*: `EventCard` (con fallback artístico por degradado de categoría + icono Lucide cuando falta la imagen o falla la carga, y redirección a `/login` guardando la ruta si el visitante pulsa favorito), `EventFilters` (búsqueda con debounce, provincia, chips de categoría, fechas y *Solo Gratis* sincronizados con la URL), `WeatherBadge` (previsión Open-Meteo + recomendación práctica) y `EventsMap` (Leaflet + OpenStreetMap con pines personalizados por color de categoría y popups).
+  * Páginas implementadas: `HomePage` (layout híbrido con rejilla + sidebar en escritorio con minimapa y resumen de *Mi Agenda*), `MapPage` (mapa a pantalla completa con filtros y tarjeta inferior de vista previa), `EventDetailPage` (Open-Meteo, minimapa, botón *"Añadir a Mi Agenda"*, descarga `.ics`, *"Cómo llegar"* y *Web Share API*), `VenueDetailPage` (espacio cultural + valoración media + reseñas comunitarias con formulario 1–5 estrellas), `AgendaPage` (pestañas *Próximos*/*Pasados*, tira semanal y acciones rápidas), `ProfilePage`, `LoginPage` y `RegisterPage`.
+  * Validación con `oxlint` (0 errores) y `vite build` de producción en verde.
+* **Decisiones técnicas / Problemas resueltos:**
+  * Se aplicó la identidad visual definitiva (índigo `#2E1065` / `#8B5CF6`, ocre `#D97706` / `#F59E0B`, esmeralda `#0D9488` / `#14B8A6`, fondo crema `#FAF9F6` / azul pizarra `#0F172A`) sobre la estructura UX híbrida de los mockups.
+  * Los filtros de `HomePage` y `MapPage` se sincronizan con `URLSearchParams` para conservar la búsqueda al navegar a un evento y volver atrás.
+* **Próximo paso (Fase 4):**
+  * Implementar las funcionalidades avanzadas restantes: geolocalización *"Cerca de mí"* (`useGeolocation` + radio de distancia en Explorador y Mapa), generador de *"Cartel / Resumen del finde"* 9:16 con `html-to-image`, panel de *"Transparencia / Datos en vivo"* con gráficos `Recharts` y panel de Administración (`AdminPage` con sync manual, CRUD de eventos propios y moderación de reseñas).
+
 ---
 
 ## Plantilla para Nuevas Entradas
