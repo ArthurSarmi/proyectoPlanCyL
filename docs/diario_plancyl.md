@@ -42,6 +42,22 @@ Bitácora de seguimiento del proyecto **PlanCyL — Agenda Cultural Inteligente 
 * **Próximo paso (Fase 2):**
   * Inspeccionar el dataset real de la API v2.1 de Datos Abiertos de la JCyL, implementar el patrón adaptador (`CulturalDataAdapterInterface` + `JcylOpenDataAdapter`) con el comando `php artisan plancyl:sync`, servicio `OpenMeteoService` cacheado, generador `.ics`, autenticación Sanctum y endpoints públicos/privados `/api/v1`.
 
+### [2026-12-21] — Fase 2: Backend, Datos Abiertos JCyL, Open-Meteo y API REST `/api/v1`
+* **Estado:** ✅ Completada
+* **Resumen de lo realizado:**
+  * Inspección del dataset real de la JCyL (`eventos-de-la-agenda-cultural-categorizados-y-geolocalizados`) en la API v2.1 y sus facetas de categorías, temáticas y provincias.
+  * Implementación del patrón adaptador (`CulturalDataAdapterInterface`, `JcylOpenDataAdapter` y `CulturalEventSyncService`) con el comando `php artisan plancyl:sync` y programación automática cada **6 horas** en `routes/console.php`.
+  * Implementación de `OpenMeteoService` (previsión cruzada por coordenadas y fecha con caché de 3 horas y recomendaciones prácticas) e `IcsGeneratorService` (descarga estándar RFC 5545 `.ics`).
+  * Implementación completa de los **8 controladores** (`/api/v1`), **6 FormRequests** y **6 API Resources** (24 rutas): exploración con filtros combinados + distancia Haversine (*"Cerca de mí"*), detalle con meteorología, descarga `.ics`, espacios culturales + reseñas comunitarias, autenticación Sanctum, *Mi Agenda* (`upcoming`/`past`), estadísticas de transparencia y panel admin (sync, CRUD manual, moderación y logs).
+  * Creación de la base de datos `plancyl` en MySQL 8.4 (Laragon), ejecución de migraciones + seeders y primera sincronización real: **376 eventos reales de Castilla y León** importados sin pérdida.
+  * Batería de pruebas automáticas (Feature tests con `Http::fake()` para JCyL y Open-Meteo): **20 tests y 142 aserciones en verde**.
+* **Decisiones técnicas / Problemas resueltos:**
+  * Las URLs de imagen de la JCyL superan los 255 caracteres (~315) y traen `&amp;` escapado: se añadió la migración `alter_event_url_columns_to_text` y decodificación HTML en `JcylOpenDataAdapter`.
+  * Los eventos de la JCyL con múltiples sesiones repiten el mismo `id_evento` en distintas fechas: se compuso `external_id` como `jcyl-{id_evento}-{YYYYMMDDHHii}` para preservar las 376 sesiones manteniendo sincronizaciones 100% idempotentes.
+  * Regla estricta para `is_free`: solo se marca `true` cuando el texto de precio indica explícitamente gratuidad (`gratis`, `gratuito`, `entrada libre`, `0 €`), nunca cuando viene vacío.
+* **Próximo paso (Fase 3):**
+  * Desarrollar el Frontend *Core* (*mobile-first* en React + Tailwind con la paleta e identidad definitiva PlanCyL): layout responsive (`Navbar` + `BottomNav`), explorador con filtros, mapa interactivo Leaflet con pines por categoría, vistas de detalle de evento (con Open-Meteo, `.ics` y *"Cómo llegar"*), detalle de espacio cultural, autenticación y *Mi Agenda*.
+
 ---
 
 ## Plantilla para Nuevas Entradas
