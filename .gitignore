@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Dependencies & Build outputs (covered inside subprojects too)
+node_modules/
+vendor/
+
+# Logs
+*.log
+
+# Docker volumes / local DB data
+.docker/
+mysql-data/

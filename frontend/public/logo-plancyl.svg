@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="PlanCyL — El telón y la torre">
+  <!-- Telón izquierdo (espacio negativo modular) -->
+  <path
+    d="M14 16C14 12.686 16.686 10 20 10H52C49 32 41 48 27 59L14 55V16Z"
+    fill="#2E1065"
+  />
+  <path
+    d="M14 60L26 64C34 77 37 92 35 107C34.5 109.8 32 111.5 29.2 111L17 109C15.2 108.6 14 107 14 105V60Z"
+    fill="#2E1065"
+  />
+  <!-- Pliegues en negativo izquierdo -->
+  <path d="M26 14C25 29 22 41 18 51" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round" opacity="0.9" />
+  <path d="M39 14C37 29 32 42 24 53" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round" opacity="0.9" />
+  <path d="M21 69C23 81 24 92 23 103" stroke="#FAF9F6" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Telón derecho (espacio negativo modular) -->
+  <path
+    d="M106 16C106 12.686 103.314 10 100 10H68C71 32 79 48 93 59L106 55V16Z"
+    fill="#2E1065"
+  />
+  <path
+    d="M106 60L94 64C86 77 83 92 85 107C85.5 109.8 88 111.5 90.8 111L103 109C104.8 108.6 106 107 106 105V60Z"
+    fill="#2E1065"
+  />
+  <!-- Pliegues en negativo derecho -->
+  <path d="M94 14C95 29 98 41 102 51" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round" opacity="0.9" />
+  <path d="M81 14C83 29 88 42 96 53" stroke="#FAF9F6" stroke-width="2.6" stroke-linecap="round" opacity="0.9" />
+  <path d="M99 69C97 81 96 92 97 103" stroke="#FAF9F6" stroke-width="2.4" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Estrella superior -->
+  <path
+    d="M60 15L62.4 22.6L70 25L62.4 27.4L60 35L57.6 27.4L50 25L57.6 22.6L60 15Z"
+    fill="#2E1065"
+  />
+
+  <!-- Silueta de torre gótica de Castilla y León -->
+  <path
+    d="M60 38L66.5 60H70V68L73 71V108H47V71L50 68V60H53.5L60 38Z"
+    fill="#2E1065"
+  />
+  <!-- Pináculos laterales -->
+  <path d="M50 56L52.5 64H47.5L50 56Z" fill="#2E1065" />
+  <path d="M70 56L72.5 64H67.5L70 56Z" fill="#2E1065" />
+  <!-- Ventanales góticos en espacio negativo -->
+  <path d="M60 52C61.5 52 62.5 53.5 62.5 56V62H57.5V56C57.5 53.5 58.5 52 60 52Z" fill="#FAF9F6" />
+  <path d="M54.5 75C56 75 57 76.8 57 79.5V88H52V79.5C52 76.8 53 75 54.5 75Z" fill="#FAF9F6" />
+  <path d="M65.5 75C67 75 68 76.8 68 79.5V88H63V79.5C63 76.8 64 75 65.5 75Z" fill="#FAF9F6" />
+  <path d="M60 94C62 94 63.5 96 63.5 99V108H56.5V99C56.5 96 58 94 60 94Z" fill="#FAF9F6" />
+</svg>

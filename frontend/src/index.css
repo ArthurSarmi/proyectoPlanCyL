@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-indigo: #2E1065;
+  --color-brand-indigo-dark: #8B5CF6;
+  --color-brand-ocre: #D97706;
+  --color-brand-ocre-dark: #F59E0B;
+  --color-brand-emerald: #0D9488;
+  --color-brand-emerald-dark: #14B8A6;
+  --color-surface-cream: #FAF9F6;
+  --color-surface-cream-alt: #F8F7F4;
+  --color-surface-dark: #0F172A;
+  --color-surface-dark-card: #1E293B;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
